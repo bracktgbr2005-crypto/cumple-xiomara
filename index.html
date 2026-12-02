@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz Cumpleaños, Xiomara! ✨</title>
+  
+  <!-- Tailwind CSS para diseño responsivo y utilidades -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Playfair Display, Dancing Script y Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Canvas Confetti para celebrar -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            script: ['"Dancing Script"', 'cursive'],
+          },
+          colors: {
+            cream: '#FFFBF7',
+            blush: '#FADADD',
+            roseDust: '#E8A5B0',
+            lavender: '#E6DDF5',
+            champagne: '#F5E6D3',
+            goldSoft: '#D4AF37',
+            goldDeep: '#B5892E',
+            cocoa: '#4A3B3C',
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'float-delayed': 'float 7s ease-in-out 2s infinite',
+            'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
+            'shimmer': 'shimmer 2.5s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-14px) rotate(3deg)' },
+            },
+            pulseSoft: {
+              '0%, 100%': { transform: 'scale(1)', opacity: '1' },
+              '50%': { transform: 'scale(1.04)', opacity: '0.9' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos base y fondo degradado sofisticado */
+    body {
+      background: radial-gradient(circle at 15% 15%, #FDECEF 0%, #FFFBF7 45%, #EFE9FA 100%);
+      color: #4A3B3C;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Efecto Glassmorphism refinado */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 
+        0 20px 50px rgba(181, 137, 46, 0.08),
+        0 8px 20px rgba(232, 165, 176, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* Botón dorado con brillo sutil */
+    .btn-gold {
+      background: linear-gradient(135deg, #E2B857 0%, #C8963E 50%, #DFB350 100%);
+      background-size: 200% auto;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 10px 25px -5px rgba(200, 150, 62, 0.45);
+    }
+    .btn-gold:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -5px rgba(200, 150, 62, 0.6);
+    }
+    .btn-gold:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    /* Animaciones de transición entre pantalla inicial y tarjeta */
+    .envelope-exit {
+      opacity: 0;
+      transform: scale(1.08) translateY(-20px);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .card-enter {
+      animation: cardReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(35px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Llama de la vela realista */
+    .flame {
+      transform-origin: center bottom;
+      animation: flicker 1.4s infinite alternate ease-in-out;
+      filter: drop-shadow(0 0 10px rgba(255, 190, 60, 0.85));
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      35% { transform: scale(1.06, 0.96) rotate(2deg); opacity: 1; }
+      70% { transform: scale(0.96, 1.05) rotate(-1deg); opacity: 0.92; }
+      100% { transform: scale(1.03) rotate(1.5deg); opacity: 1; }
+    }
+
+    /* Humo al apagar la vela */
+    .smoke-puff {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .smoke-active {
+      animation: riseSmoke 2.2s ease-out forwards;
+    }
+
+    @keyframes riseSmoke {
+      0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.6);
+      }
+      25% {
+        opacity: 0.75;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-48px) translateX(12px) scale(1.6);
+      }
+    }
+
+    /* Tarjetas 3D Flip para razones y deseos */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Partículas decorativas de fondo */
+    .bg-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(70px);
+      z-index: -1;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-roseDust/30 selection:text-cocoa">
+
+  <!-- Esferas luminosas decorativas en el fondo -->
+  <div class="bg-orb w-80 h-80 bg-blush/60 -top-16 -left-16 animate-float"></div>
+  <div class="bg-orb w-96 h-96 bg-lavender/70 bottom-0 -right-20 animate-float-delayed"></div>
+  <div class="bg-orb w-64 h-64 bg-champagne/80 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+
+  <!-- Control de Música Flotante (Discreto y elegante) -->
+  <div class="fixed top-4 right-4 z-50 flex items-center gap-2">
+    <button id="musicToggleBtn" onclick="toggleBirthdayMusic()" aria-label="Reproducir o pausar melodía de cumpleaños"
+      class="glass-card px-3.5 py-2 rounded-full flex items-center gap-2 text-xs sm:text-sm font-medium text-cocoa hover:bg-white/90 transition-all shadow-sm cursor-pointer">
+      <span id="musicIcon" class="text-base">🎵</span>
+      <span id="musicLabel" class="hidden sm:inline">Melodía</span>
+      <span id="musicVisualizer" class="hidden items-end gap-0.5 h-3">
+        <span class="w-0.5 bg-goldDeep h-2 animate-bounce"></span>
+        <span class="w-0.5 bg-roseDust h-3 animate-pulse"></span>
+        <span class="w-0.5 bg-goldDeep h-1.5 animate-bounce"></span>
+      </span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       PANTALLA 1: SOBRE / REGALO SORPRESA INICIAL
+       ========================================================= -->
+  <main id="introScreen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 transition-all duration-700">
+    <div class="glass-card max-w-md w-full rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden">
+      <!-- Borde interior decorativo -->
+      <div class="absolute inset-3 border border-goldSoft/25 rounded-2xl pointer-events-none"></div>
+
+      <!-- Sello / Icono de regalo animado -->
+      <div class="relative mx-auto w-24 h-24 mb-6 flex items-center justify-center">
+        <div class="absolute inset-0 bg-gradient-to-tr from-blush to-lavender rounded-full animate-pulse-soft opacity-75"></div>
+        <div class="relative w-20 h-20 bg-white/90 rounded-full shadow-md flex items-center justify-center border border-goldSoft/30">
+          <!-- Ilustración SVG de sobre con corazón dorado -->
+          <svg class="w-11 h-11 text-goldDeep" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="16" width="48" height="34" rx="6" fill="#FFF7F8" stroke="#D4AF37" stroke-width="2.5"/>
+            <path d="M10 19L32 35L54 19" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 39C32 39 24 33.5 24 28.5C24 26 26 24 28.5 24C30.2 24 31.5 25 32 26.2C32.5 25 33.8 24 35.5 24C38 24 40 26 40 28.5C40 33.5 32 39 32 39Z" fill="#E8A5B0"/>
+          </svg>
+        </div>
+      </div>
+
+      <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-widest uppercase bg-roseDust/20 text-cocoa/80 mb-3">
+        Para una amiga extraordinaria
+      </span>
+
+      <h1 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa mb-2">
+        Tienes una invitación muy especial...
+      </h1>
+      <p class="text-sm sm:text-base text-cocoa/75 leading-relaxed mb-8">
+        Hoy celebramos la vida, la alegría y la luz que traes al mundo. Respira hondo y descubre lo que preparamos para ti.
+      </p>
+
+      <button onclick="openSurpriseCard()"
+        class="btn-gold w-full sm:w-auto px-7 py-3.5 rounded-full text-white font-semibold text-sm sm:text-base tracking-wide cursor-pointer inline-flex items-center justify-center gap-2">
+        <span>Abrir tu sorpresa, Xiomara ✨</span>
+      </button>
+
+      <p class="mt-5 text-xs text-cocoa/50">
+        Sube un poquito el volumen para una experiencia mágica 🎶
+      </p>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       PANTALLA 2: TARJETA PRINCIPAL DE CUMPLEAÑOS
+       ========================================================= -->
+  <section id="mainCardScreen" class="hidden min-h-screen py-10 px-4 sm:px-6 lg:px-8 flex-col items-center justify-center">
+    <div id="cardContainer" class="max-w-3xl w-full space-y-6">
+
+      <!-- Tarjeta Principal Glassmorphism -->
+      <article class="glass-card rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden text-center">
+        <!-- Detalles florales / destellos esquineros en SVG -->
+        <svg class="absolute top-0 left-0 w-28 h-28 text-goldSoft/20 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+          <circle cx="15" cy="15" r="3"/><circle cx="35" cy="10" r="2"/><circle cx="12" cy="38" r="2.5"/>
+          <path d="M0 0 C30 5, 45 20, 50 50 C20 45, 5 30, 0 0 Z" opacity="0.35"/>
+        </svg>
+        <svg class="absolute bottom-0 right-0 w-28 h-28 text-roseDust/25 pointer-events-none rotate-180" viewBox="0 0 100 100" fill="currentColor">
+          <circle cx="15" cy="15" r="3"/><circle cx="35" cy="10" r="2"/><circle cx="12" cy="38" r="2.5"/>
+          <path d="M0 0 C30 5, 45 20, 50 50 C20 45, 5 30, 0 0 Z" opacity="0.35"/>
+        </svg>
+
+        <!-- Retrato circular elegante con marco dorado suave y respaldo automático -->
+        <div class="relative mx-auto w-28 h-28 sm:w-32 sm:h-32 mb-5 group">
+          <!-- Halo luminoso sutil alrededor del marco -->
+          <div class="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-goldSoft/60 via-roseDust/50 to-goldDeep/60 blur-sm opacity-80 group-hover:opacity-100 transition-opacity duration-500"></div>
+          
+          <!-- Aro exterior dorado -->
+          <div class="relative w-full h-full rounded-full p-1 bg-gradient-to-br from-[#F3D999] via-goldSoft to-goldDeep shadow-[0_10px_25px_rgba(181,137,46,0.28)]">
+            <div class="w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-blush/60 via-cream to-lavender/60 flex items-center justify-center relative border-2 border-white/90">
+              <!-- Imagen desde URL con referrerpolicy='no-referrer' -->
+              <img 
+                src="https://scontent-bcn1-1.cdninstagram.com/v/t51.82787-19/861762720_18101824883652977_6536849264241537749_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=GKB0XTNx_fmJg09AANXyY6nFjbdabmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=LX11bG6-mngQ7kNvwH7TSpi&_nc_oc=AdqMwkCi9j9NS1L3lEvkq2TWuRUu-uiUeTgKWsa-whjCuCeoQc4DzYDClNMC7ALL1ck&_nc_zt=24&_nc_ht=scontent-bcn1-1.cdninstagram.com&_nc_gid=GtoGRrbfq9eG1VtsrwFfsg&_nc_ss=7bb8c&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQWuVQXgZzvnrTXZmuV-iw6hmAl62dH92Fi0ci59a6IqGw&oe=6B160846" 
+                alt="Xiomara" 
+                referrerpolicy="no-referrer"
+                onerror="this.style.display='none'; document.getElementById('avatarFallback').classList.remove('hidden'); document.getElementById('avatarFallback').classList.add('flex');"
+                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              />
+              <!-- Respaldo visual elegante en caso de que el enlace externo expire o sea bloqueado -->
+              <div id="avatarFallback" class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-br from-blush/50 via-cream to-lavender/60 text-goldDeep select-none">
+                <span class="font-script text-5xl sm:text-6xl leading-none drop-shadow-xs">X</span>
+                <span class="text-[10px] tracking-widest uppercase font-semibold text-cocoa/60 mt-0.5">✨</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pequeño destello decorativo en la esquina inferior derecha del marco -->
+          <div class="absolute bottom-0.5 right-0.5 w-7 h-7 rounded-full bg-white/95 border border-goldSoft/40 shadow-sm flex items-center justify-center text-xs">
+            ✨
+          </div>
+        </div>
+
+        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-cocoa/90 font-medium tracking-tight">
+          ¡Feliz Cumpleaños,
+        </h2>
+        <h1 class="font-script text-6xl sm:text-7xl md:text-8xl text-transparent bg-clip-text bg-gradient-to-r from-goldDeep via-roseDust to-goldDeep py-2 drop-shadow-xs">
+          Xiomara!
+        </h1>
+
+        <p class="max-w-xl mx-auto text-sm sm:text-base md:text-lg text-cocoa/80 leading-relaxed mt-3">
+          Que este nuevo año de vida te regale momentos tan luminosos, genuinos y inolvidables como tu amistad. Gracias por estar siempre, por tu energía bonita y por hacer cada día mejor.
+        </p>
+
+        <!-- =====================================================
+             PASTEL INTERACTIVO CON VELA PARA PEDIR UN DESEO
+             ===================================================== -->
+        <div class="mt-8 pt-7 border-t border-cocoa/10">
+          <div class="max-w-md mx-auto bg-white/60 rounded-2xl p-5 sm:p-6 border border-white/90 shadow-inner">
+            <p id="wishInstruction" class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-goldDeep mb-3">
+              Cierra los ojos, pide un deseo y toca la vela 🕯️
+            </p>
+
+            <!-- Ilustración SVG interactiva del pastel y vela -->
+            <div class="relative flex flex-col items-center justify-center my-2">
+              <button id="candleBtn" onclick="blowCandle()" aria-label="Soplar la vela de cumpleaños"
+                class="group relative focus:outline-none cursor-pointer p-2 rounded-2xl transition-transform hover:scale-105 active:scale-95">
+                <svg class="w-44 h-44 sm:w-48 sm:h-48 mx-auto" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Resplandor detrás de la llama -->
+                  <circle id="candleGlow" cx="100" cy="46" r="26" fill="url(#glowGradient)" class="transition-opacity duration-700"/>
+                  
+                  <!-- Humo (oculto hasta soplar) -->
+                  <g id="candleSmoke" class="smoke-puff">
+                    <path d="M100 54 C94 44, 106 36, 98 24" stroke="#A89F9E" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="96" cy="18" r="3" fill="#B8B0AF" opacity="0.7"/>
+                    <circle cx="104" cy="12" r="2.2" fill="#B8B0AF" opacity="0.5"/>
+                  </g>
+
+                  <!-- Llama de la vela -->
+                  <g id="candleFlame" class="flame transition-opacity duration-500">
+                    <path d="M100 24 C108 36, 111 45, 100 54 C89 45, 92 36, 100 24 Z" fill="#FF9F1C"/>
+                    <path d="M100 31 C105 39, 106 45, 100 51 C94 45, 95 39, 100 31 Z" fill="#FFE66D"/>
+                  </g>
+
+                  <!-- Mecha -->
+                  <line x1="100" y1="54" x2="100" y2="62" stroke="#4A3B3C" stroke-width="2.5" stroke-linecap="round"/>
+
+                  <!-- Cuerpo de la vela -->
+                  <rect x="92" y="62" width="16" height="36" rx="4" fill="#FFFDF9" stroke="#E2B857" stroke-width="2"/>
+                  <path d="M92 72 L108 68 M92 82 L108 78 M92 92 L108 88" stroke="#E8A5B0" stroke-width="2.5" stroke-linecap="round"/>
+
+                  <!-- Piso superior del pastel -->
+                  <rect x="52" y="98" width="96" height="36" rx="12" fill="#FADADD"/>
+                  <!-- Glaseado superior -->
+                  <path d="M52 108 Q64 120 76 108 Q88 120 100 108 Q112 120 124 108 Q136 120 148 108 L148 104 C148 99 143 96 138 96 L62 96 C57 96 52 99 52 104 Z" fill="#FFFBF7"/>
+                  
+                  <!-- Piso inferior del pastel -->
+                  <rect x="34" y="132" width="132" height="42" rx="14" fill="#E6DDF5"/>
+                  <!-- Glaseado inferior -->
+                  <path d="M34 143 Q48 155 62 143 Q76 155 90 143 Q104 155 118 143 Q132 155 146 143 Q156 151 166 143 L166 138 C166 133 161 130 156 130 L44 130 C39 130 34 133 34 138 Z" fill="#FFFBF7"/>
+
+                  <!-- Perlas decorativas doradas -->
+                  <circle cx="65" cy="124" r="3" fill="#D4AF37"/>
+                  <circle cx="100" cy="124" r="3" fill="#D4AF37"/>
+                  <circle cx="135" cy="124" r="3" fill="#D4AF37"/>
+                  <circle cx="55" cy="162" r="3.5" fill="#D4AF37"/>
+                  <circle cx="85" cy="162" r="3.5" fill="#D4AF37"/>
+                  <circle cx="115" cy="162" r="3.5" fill="#D4AF37"/>
+                  <circle cx="145" cy="162" r="3.5" fill="#D4AF37"/>
+
+                  <!-- Plato elegante -->
+                  <ellipse cx="100" cy="178" rx="82" ry="7" fill="#E8D8C8"/>
+
+                  <defs>
+                    <radialGradient id="glowGradient" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(100 44) rotate(90) scale(26)">
+                      <stop stop-color="#FFD166" stop-opacity="0.7"/>
+                      <stop offset="1" stop-color="#FFD166" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Mensaje que aparece tras soplar la vela -->
+            <div id="wishResult" class="hidden mt-2 p-3.5 rounded-xl bg-gradient-to-r from-blush/40 via-cream to-lavender/40 border border-goldSoft/30">
+              <p class="font-serif italic text-base sm:text-lg text-cocoa font-medium">
+                ¡Deseo enviado al universo, Xiomara! ✨ Que cada sueño que guardas en tu corazón se haga realidad este año.
+              </p>
+              <button onclick="relightCandle()" class="mt-2 text-xs font-semibold text-goldDeep hover:underline cursor-pointer">
+                Volver a encender la vela 🕯️
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón Extra de Confeti -->
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <button onclick="launchConfettiBurst()"
+            class="btn-gold px-6 py-3 rounded-full text-white font-semibold text-sm sm:text-base cursor-pointer inline-flex items-center gap-2">
+            <span>¡Lanzar más magia! 🎉</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- =====================================================
+           SECCIÓN DE 3 TARJETAS INTERACTIVAS VOLTEABLES
+           ===================================================== -->
+      <div class="pt-2">
+        <div class="text-center mb-4">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-cocoa">
+            3 Tesoros para tu Nuevo Año
+          </h3>
+          <p class="text-xs sm:text-sm text-cocoa/70">
+            Toca cada tarjeta para descubrir un mensaje especial 💌
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Tarjeta 1 -->
+          <div onclick="this.classList.toggle('flipped')" class="flip-card perspective-1000 h-52 cursor-pointer group">
+            <div class="flip-card-inner">
+              <!-- Frente -->
+              <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center border border-white group-hover:border-goldSoft/50 transition-colors">
+                <div class="w-12 h-12 rounded-2xl bg-blush/50 flex items-center justify-center text-2xl mb-3 shadow-xs">
+                  🌸
+                </div>
+                <h4 class="font-serif font-bold text-lg text-cocoa">Tu Esencia Única</h4>
+                <p class="text-xs text-cocoa/60 mt-1.5">Toca para revelar</p>
+              </div>
+              <!-- Reverso -->
+              <div class="flip-card-back bg-gradient-to-br from-blush/90 to-cream p-6 flex flex-col items-center justify-center text-center shadow-lg border border-white">
+                <p class="text-sm text-cocoa leading-relaxed font-medium">
+                  Tienes el don de iluminar cualquier lugar con tu sonrisa y tu nobleza. Nunca pierdas esa magia que te hace tan especial.
+                </p>
+                <span class="mt-3 text-xs font-semibold text-goldDeep">✨ Con cariño</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjeta 2 -->
+          <div onclick="this.classList.toggle('flipped')" class="flip-card perspective-1000 h-52 cursor-pointer group">
+            <div class="flip-card-inner">
+              <!-- Frente -->
+              <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center border border-white group-hover:border-goldSoft/50 transition-colors">
+                <div class="w-12 h-12 rounded-2xl bg-lavender/70 flex items-center justify-center text-2xl mb-3 shadow-xs">
+                  🥂
+                </div>
+                <h4 class="font-serif font-bold text-lg text-cocoa">Nuestra Amistad</h4>
+                <p class="text-xs text-cocoa/60 mt-1.5">Toca para revelar</p>
+              </div>
+              <!-- Reverso -->
+              <div class="flip-card-back bg-gradient-to-br from-lavender/90 to-cream p-6 flex flex-col items-center justify-center text-center shadow-lg border border-white">
+                <p class="text-sm text-cocoa leading-relaxed font-medium">
+                  Por todas las risas compartidas, las charlas eternas y las aventuras que aún nos faltan por vivir juntas. ¡Gracias por ser una gran amiga!
+                </p>
+                <span class="mt-3 text-xs font-semibold text-goldDeep">💜 Siempre contigo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjeta 3 -->
+          <div onclick="this.classList.toggle('flipped')" class="flip-card perspective-1000 h-52 cursor-pointer group">
+            <div class="flip-card-inner">
+              <!-- Frente -->
+              <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center border border-white group-hover:border-goldSoft/50 transition-colors">
+                <div class="w-12 h-12 rounded-2xl bg-champagne flex items-center justify-center text-2xl mb-3 shadow-xs">
+                  ✨
+                </div>
+                <h4 class="font-serif font-bold text-lg text-cocoa">Deseos para Ti</h4>
+                <p class="text-xs text-cocoa/60 mt-1.5">Toca para revelar</p>
+              </div>
+              <!-- Reverso -->
+              <div class="flip-card-back bg-gradient-to-br from-champagne to-cream p-6 flex flex-col items-center justify-center text-center shadow-lg border border-white">
+                <p class="text-sm text-cocoa leading-relaxed font-medium">
+                  Que la salud, el amor bonito, la paz y el éxito te acompañen en cada paso de esta nueva vuelta al sol, Xiomara.
+                </p>
+                <span class="mt-3 text-xs font-semibold text-goldDeep">🌟 ¡A brillar!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           SECCIÓN DE PUZLE DE RAZONAMIENTO Y REGALO (POEMA)
+           ===================================================== -->
+      <section class="glass-card rounded-3xl p-6 sm:p-8 md:p-10 relative overflow-hidden border border-white/90">
+        <!-- Encabezado del desafío -->
+        <div class="text-center max-w-xl mx-auto">
+          <span id="puzzleBadge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-goldSoft/15 text-goldDeep border border-goldSoft/30 mb-3">
+            🔐 Desafío de Ingenio • Regalo Oculto
+          </span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa">
+            El Candado Secreto de tu Regalo
+          </h3>
+          <p class="text-xs sm:text-sm text-cocoa/75 mt-2 leading-relaxed">
+            Para abrir tu regalo sorpresa, usa tu mente brillante y deduce la combinación exacta de <strong>3 dígitos</strong> siguiendo estas pistas lógicas:
+          </p>
+        </div>
+
+        <!-- Contenedor del Puzle (se oculta o atenúa suavemente al resolverlo) -->
+        <div id="puzzleBox" class="mt-6 max-w-xl mx-auto transition-all duration-500">
+          <!-- Pistas lógicas -->
+          <div class="space-y-2.5 bg-white/65 rounded-2xl p-4 sm:p-5 border border-white shadow-xs text-left text-xs sm:text-sm text-cocoa/90">
+            <div class="flex items-center justify-between gap-3 pb-2 border-b border-cocoa/10">
+              <div class="flex items-center gap-2 font-mono font-bold text-base tracking-widest text-goldDeep bg-cream px-3 py-1 rounded-lg border border-goldSoft/30">
+                <span>6</span><span>8</span><span>2</span>
+              </div>
+              <span class="text-right text-cocoa/80">Un número es correcto y está en su <strong>posición exacta</strong>.</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pb-2 border-b border-cocoa/10">
+              <div class="flex items-center gap-2 font-mono font-bold text-base tracking-widest text-goldDeep bg-cream px-3 py-1 rounded-lg border border-goldSoft/30">
+                <span>6</span><span>1</span><span>4</span>
+              </div>
+              <span class="text-right text-cocoa/80">Un número es correcto, pero en <strong>posición incorrecta</strong>.</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pb-2 border-b border-cocoa/10">
+              <div class="flex items-center gap-2 font-mono font-bold text-base tracking-widest text-goldDeep bg-cream px-3 py-1 rounded-lg border border-goldSoft/30">
+                <span>2</span><span>0</span><span>6</span>
+              </div>
+              <span class="text-right text-cocoa/80">Dos números son correctos, pero ambos en <strong>posición incorrecta</strong>.</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2 font-mono font-bold text-base tracking-widest text-goldDeep bg-cream px-3 py-1 rounded-lg border border-goldSoft/30">
+                <span>7</span><span>3</span><span>8</span>
+              </div>
+              <span class="text-right text-cocoa/80"><strong>Ninguno</strong> de estos números forma parte del código.</span>
+            </div>
+          </div>
+
+          <!-- Selectores / Inputs de 3 dígitos -->
+          <div class="mt-6 flex flex-col items-center">
+            <div class="flex items-center justify-center gap-3 sm:gap-4" role="group" aria-label="Código de 3 dígitos">
+              <input id="digit1" type="text" inputmode="numeric" maxlength="1" placeholder="•" aria-label="Primer dígito"
+                oninput="handleDigitInput(this, 'digit2')" onkeydown="handleDigitKeydown(event, this, null)"
+                class="w-14 h-16 sm:w-16 sm:h-18 text-center font-serif text-2xl sm:text-3xl font-bold text-cocoa bg-white/90 border-2 border-goldSoft/40 rounded-2xl shadow-sm focus:outline-none focus:border-goldDeep focus:ring-4 focus:ring-goldSoft/20 transition-all" />
+              <input id="digit2" type="text" inputmode="numeric" maxlength="1" placeholder="•" aria-label="Segundo dígito"
+                oninput="handleDigitInput(this, 'digit3')" onkeydown="handleDigitKeydown(event, this, 'digit1')"
+                class="w-14 h-16 sm:w-16 sm:h-18 text-center font-serif text-2xl sm:text-3xl font-bold text-cocoa bg-white/90 border-2 border-goldSoft/40 rounded-2xl shadow-sm focus:outline-none focus:border-goldDeep focus:ring-4 focus:ring-goldSoft/20 transition-all" />
+              <input id="digit3" type="text" inputmode="numeric" maxlength="1" placeholder="•" aria-label="Tercer dígito"
+                oninput="handleDigitInput(this, null)" onkeydown="handleDigitKeydown(event, this, 'digit2')"
+                class="w-14 h-16 sm:w-16 sm:h-18 text-center font-serif text-2xl sm:text-3xl font-bold text-cocoa bg-white/90 border-2 border-goldSoft/40 rounded-2xl shadow-sm focus:outline-none focus:border-goldDeep focus:ring-4 focus:ring-goldSoft/20 transition-all" />
+            </div>
+
+            <!-- Feedback de intentos y pista opcional -->
+            <p id="puzzleFeedback" class="mt-3 text-xs sm:text-sm font-medium text-center min-h-[1.25rem] text-roseDust"></p>
+
+            <div class="mt-3 flex flex-wrap items-center justify-center gap-3">
+              <button onclick="checkPuzzleCode()"
+                class="btn-gold px-6 py-3 rounded-full text-white font-semibold text-sm sm:text-base cursor-pointer inline-flex items-center gap-2">
+                <span>Desbloquear Regalo 🎁</span>
+              </button>
+              <button onclick="togglePuzzleHint()"
+                class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium text-cocoa/80 bg-white/75 hover:bg-white border border-goldSoft/30 transition-all cursor-pointer">
+                ¿Necesitas una pista? 💡
+              </button>
+            </div>
+
+            <div id="puzzleHintBox" class="hidden mt-3 p-3 rounded-xl bg-champagne/60 border border-goldSoft/30 text-xs text-cocoa/85 text-center max-w-md">
+              <strong>Pista de deducción:</strong> Descarta primero el 7, 3 y 8. Luego compara la primera y segunda pista para descubrir qué pasa con el 6... ¡ya casi lo tienes! ✨
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             REGALO DESBLOQUEADO: PERGAMINO CON POEMA RIMADO
+             ===================================================== -->
+        <div id="poemGiftContainer" class="hidden mt-6 max-w-2xl mx-auto">
+          <div class="relative rounded-3xl bg-gradient-to-b from-[#FFFDF9] via-[#FFF7F8] to-[#F9F3FF] p-6 sm:p-9 border-2 border-goldSoft/40 shadow-[0_15px_40px_rgba(181,137,46,0.16)] text-center">
+            <!-- Ornamento superior -->
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-blush to-champagne border border-goldSoft/40 shadow-sm mb-3 text-2xl">
+              📜
+            </div>
+            <p class="text-xs font-bold uppercase tracking-widest text-goldDeep">
+              ✨ ¡Código 042 correcto • Regalo Desbloqueado! ✨
+            </p>
+            <h4 class="font-script text-4xl sm:text-5xl text-cocoa mt-1 mb-5">
+              Un Poema para Ti, Xiomara
+            </h4>
+
+            <!-- Estrofas del poema con rimas y las 7 palabras integradas con cariño -->
+            <div class="space-y-4 font-serif text-sm sm:text-base md:text-lg text-cocoa/90 leading-relaxed italic">
+              <p>
+                Hoy celebramos tu vida con alegría sincera,<br>
+                porque iluminas los días de una forma verdadera.<br>
+            <!-- Estrofas del poema con rimas y las 7 palabras integradas de forma natural y uniforme -->
+            <div class="space-y-4 font-serif text-sm sm:text-base md:text-lg text-cocoa/90 leading-relaxed italic">
+              <p>
+                Hoy celebramos tu vida con alegría sincera,<br>
+                porque iluminas los días de una forma verdadera.<br>
+                Eres tan hermosa por dentro y por fuera,<br>
+                una amiga brillante que alegra cualquiera espera.
+              </p>
+
+              <p>
+                Con tu alma siempre amable sabes dar el mejor consejo,<br>
+                eres nuestra gran sensei en este mundo complejo.<br>
+                Pero cuando toca reír y disfrutar la partida,<br>
+                nadie te gana en lo divertida que vuelves la vida.
+              </p>
+
+              <p>
+                En cada reto demuestras que eres toda una jugadoraza,<br>
+                con talento, chispa y una energía que abraza.<br>
+                Aunque hoy sumes un año y te digan viejita de broma,<br>
+                sigues teniendo esa chispa de niña que siempre asoma.
+              </p>
+
+              <p class="pt-1 font-medium text-cocoa">
+                ¡Feliz cumpleaños, Xiomara, que nunca falte tu luz,<br>
+                que este año te regale sueños llenos de virtud! 🌸🥂
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       JAVASCRIPT: INTERACTIVIDAD, CONFETI Y SINTETIZADOR DE AUDIO
+       ========================================================= -->
+  <script>
+    // Estado global de la vela y del audio
+    let isCandleLit = true;
+    let audioCtx = null;
+    let isPlayingMusic = false;
+    let melodyTimeout = null;
+
+    /**
+     * Abre la tarjeta principal con una transición fluida y lanza confeti
+     */
+    function openSurpriseCard() {
+      const introScreen = document.getElementById('introScreen');
+      const mainCardScreen = document.getElementById('mainCardScreen');
+      const cardContainer = document.getElementById('cardContainer');
+
+      // Animar salida de pantalla inicial
+      introScreen.classList.add('envelope-exit');
+
+      // Iniciar melodía suave automáticamente al interactuar
+      if (!isPlayingMusic) {
+        startBirthdayMelody();
+      }
+
+      setTimeout(() => {
+        introScreen.classList.add('hidden');
+        mainCardScreen.classList.remove('hidden');
+        mainCardScreen.classList.add('flex');
+        cardContainer.classList.add('card-enter');
+
+        // Explosión festiva de confeti pastel y dorado
+        launchConfettiBurst();
+      }, 550);
+    }
+
+    /**
+     * Lanza una ráfaga elegante de confeti en tonos pastel y dorado
+     */
+    function launchConfettiBurst() {
+      if (typeof confetti !== 'function') return;
+
+      const palette = ['#D4AF37', '#E8A5B0', '#FADADD', '#C8B6E2', '#FFF3B0'];
+
+      // Disparo central
+      confetti({
+        particleCount: 75,
+        spread: 75,
+        origin: { y: 0.6 },
+        colors: palette,
+        ticks: 220,
+        gravity: 0.9,
+        scalar: 1.05
+      });
+
+      // Disparos laterales suaves
+      setTimeout(() => {
+        confetti({
+          particleCount: 40,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0.1, y: 0.65 },
+          colors: palette
+        });
+        confetti({
+          particleCount: 40,
+          angle: 120,
+          spread: 55,
+          origin: { x: 0.9, y: 0.65 },
+          colors: palette
+        });
+      }, 220);
+    }
+
+    /**
+     * Apaga la vela con efecto de humo, chispas y revela mensaje de deseo
+     */
+    function blowCandle() {
+      if (!isCandleLit) return;
+      isCandleLit = false;
+
+      const flame = document.getElementById('candleFlame');
+      const glow = document.getElementById('candleGlow');
+      const smoke = document.getElementById('candleSmoke');
+      const wishInstruction = document.getElementById('wishInstruction');
+      const wishResult = document.getElementById('wishResult');
+
+      // Apagar llama y brillo
+      flame.style.opacity = '0';
+      glow.style.opacity = '0';
+
+      // Activar humo ascendente
+      smoke.classList.remove('smoke-active');
+      void smoke.offsetWidth; // Reiniciar animación
+      smoke.classList.add('smoke-active');
+
+      // Actualizar textos
+      wishInstruction.textContent = '✨ ¡Deseo pedido! ✨';
+      wishResult.classList.remove('hidden');
+
+      // Pequeña lluvia de estrellas doradas
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 45,
+          spread: 60,
+          origin: { y: 0.55 },
+          colors: ['#D4AF37', '#FFE66D', '#FADADD'],
+          shapes: ['star', 'circle']
+        });
+      }
+    }
+
+    /**
+     * Permite volver a encender la vela si Xiomara quiere pedir otro deseo
+     */
+    function relightCandle() {
+      isCandleLit = true;
+      const flame = document.getElementById('candleFlame');
+      const glow = document.getElementById('candleGlow');
+      const smoke = document.getElementById('candleSmoke');
+      const wishInstruction = document.getElementById('wishInstruction');
+      const wishResult = document.getElementById('wishResult');
+
+      flame.style.opacity = '1';
+      glow.style.opacity = '1';
+      smoke.classList.remove('smoke-active');
+      wishInstruction.textContent = 'Cierra los ojos, pide un deseo y toca la vela 🕯️';
+      wishResult.classList.add('hidden');
+    }
+
+    /**
+     * Generador de melodía suave de "Cumpleaños Feliz" estilo caja de música
+     * utilizando Web Audio API (sin archivos externos).
+     */
+    function toggleBirthdayMusic() {
+      if (isPlayingMusic) {
+        stopBirthdayMelody();
+      } else {
+        startBirthdayMelody();
+      }
+    }
+
+    function startBirthdayMelody() {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        isPlayingMusic = true;
+        updateMusicUI(true);
+        playHappyBirthdaySequence();
+      } catch (e) {
+        console.warn('Audio no soportado en este navegador:', e);
+      }
+    }
+
+    function stopBirthdayMelody() {
+      isPlayingMusic = false;
+      if (melodyTimeout) {
+        clearTimeout(melodyTimeout);
+        melodyTimeout = null;
+      }
+      updateMusicUI(false);
+    }
+
+    function updateMusicUI(playing) {
+      const icon = document.getElementById('musicIcon');
+      const visualizer = document.getElementById('musicVisualizer');
+      if (playing) {
+        icon.textContent = '⏸️';
+        visualizer.classList.remove('hidden');
+        visualizer.classList.add('flex');
+      } else {
+        icon.textContent = '🎵';
+        visualizer.classList.add('hidden');
+        visualizer.classList.remove('flex');
+      }
+    }
+
+    function playNote(freq, startTime, duration) {
+      if (!audioCtx || !isPlayingMusic) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      // Timbre dulce tipo celesta / caja de música
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      // Envolvente suave para evitar clics
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.11, startTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.05);
+    }
+
+    function playHappyBirthdaySequence() {
+      if (!isPlayingMusic || !audioCtx) return;
+
+      // Notas en Hz (tonalidad cálida de Fa mayor)
+      const C4 = 261.63, D4 = 293.66, E4 = 329.63, F4 = 349.23;
+      const G4 = 392.00, A4 = 440.00, Bb4 = 466.16, C5 = 523.25, D5 = 587.33, F5 = 698.46;
+
+      const tempo = 0.42; // Segundos por negra
+      const notes = [
+        // Cum-ple-a-ños fe-liz
+        { f: C4, d: 0.75 }, { f: C4, d: 0.25 }, { f: D4, d: 1 }, { f: C4, d: 1 }, { f: F4, d: 1 }, { f: E4, d: 2 },
+        // Cum-ple-a-ños fe-liz
+        { f: C4, d: 0.75 }, { f: C4, d: 0.25 }, { f: D4, d: 1 }, { f: C4, d: 1 }, { f: G4, d: 1 }, { f: F4, d: 2 },
+        // Cum-ple-a-ños que-ri-da Xio-ma-ra
+        { f: C4, d: 0.75 }, { f: C4, d: 0.25 }, { f: C5, d: 1 }, { f: A4, d: 1 }, { f: F4, d: 1 }, { f: E4, d: 1 }, { f: D4, d: 2 },
+        // Que los cum-plas fe-liz
+        { f: Bb4, d: 0.75 }, { f: Bb4, d: 0.25 }, { f: A4, d: 1 }, { f: F4, d: 1 }, { f: G4, d: 1 }, { f: F4, d: 2.5 }
+      ];
+
+      let currentTime = audioCtx.currentTime + 0.1;
+      let totalDuration = 0;
+
+      notes.forEach(note => {
+        const durSec = note.d * tempo;
+        playNote(note.f, currentTime, durSec * 0.95);
+        currentTime += durSec;
+        totalDuration += durSec;
+      });
+
+      // Repetir suavemente mientras esté activo
+      melodyTimeout = setTimeout(() => {
+        if (isPlayingMusic) {
+          playHappyBirthdaySequence();
+        }
+      }, (totalDuration + 1.5) * 1000);
+    }
+
+    /**
+     * Lógica del puzle de razonamiento (Combinación correcta: 0 - 4 - 2)
+     */
+    function handleDigitInput(currentInput, nextInputId) {
+      // Permitir solo dígitos numéricos del 0 al 9
+      currentInput.value = currentInput.value.replace(/[^0-9]/g, '');
+      document.getElementById('puzzleFeedback').textContent = '';
+
+      if (currentInput.value.length === 1 && nextInputId) {
+        document.getElementById(nextInputId).focus();
+      }
+    }
+
+    function handleDigitKeydown(event, currentInput, prevInputId) {
+      if (event.key === 'Backspace' && currentInput.value === '' && prevInputId) {
+        document.getElementById(prevInputId).focus();
+      } else if (event.key === 'Enter') {
+        checkPuzzleCode();
+      }
+    }
+
+    function togglePuzzleHint() {
+      const hintBox = document.getElementById('puzzleHintBox');
+      hintBox.classList.toggle('hidden');
+    }
+
+    function checkPuzzleCode() {
+      const d1 = document.getElementById('digit1').value.trim();
+      const d2 = document.getElementById('digit2').value.trim();
+      const d3 = document.getElementById('digit3').value.trim();
+      const feedback = document.getElementById('puzzleFeedback');
+
+      if (!d1 || !d2 || !d3) {
+        feedback.className = 'mt-3 text-xs sm:text-sm font-medium text-center min-h-[1.25rem] text-goldDeep';
+        feedback.textContent = 'Completa los 3 dígitos del candado para probar tu respuesta ✨';
+        return;
+      }
+
+      const code = `${d1}${d2}${d3}`;
+
+      if (code === '042') {
+        // ¡Código correcto! Desbloquear regalo con poema
+        feedback.textContent = '';
+        const puzzleBox = document.getElementById('puzzleBox');
+        const poemGiftContainer = document.getElementById('poemGiftContainer');
+        const puzzleBadge = document.getElementById('puzzleBadge');
+
+        puzzleBadge.textContent = '🔓 ¡Acertijo Resuelto con Éxito!';
+        puzzleBox.classList.add('hidden');
+        poemGiftContainer.classList.remove('hidden');
+        poemGiftContainer.classList.add('card-enter');
+
+        launchConfettiBurst();
+      } else {
+        // Mensaje amable si el código aún no es correcto
+        feedback.className = 'mt-3 text-xs sm:text-sm font-medium text-center min-h-[1.25rem] text-rose-500';
+        feedback.textContent = '¡Casi! Revisa bien las pistas lógicas e inténtalo de nuevo 💪';
+      }
+    }
+  </script>
+</body>
+</html>
